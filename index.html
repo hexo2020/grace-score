@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRACE 评分计算器 | 急性冠脉综合征风险评估</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>GRACE 评分计算器</h1>
+            <p class="subtitle">Global Registry of Acute Coronary Events</p>
+            <p class="desc">用于急性冠脉综合征（ACS）患者的风险分层与预后评估</p>
+        </header>
+
+        <div class="main-grid">
+            <!-- 左侧：评分表单 -->
+            <section class="form-section">
+                <h2>临床参数录入</h2>
+
+                <!-- 年龄 -->
+                <div class="form-group">
+                    <label for="age">
+                        年龄（岁）
+                        <span class="hint">30-100</span>
+                    </label>
+                    <input type="number" id="age" min="20" max="110" placeholder="例如 65" value="">
+                    <div class="score-display" id="age-score">0 分</div>
+                </div>
+
+                <!-- 心率 -->
+                <div class="form-group">
+                    <label for="heartRate">
+                        心率（次/分）
+                        <span class="hint">入院时心率</span>
+                    </label>
+                    <input type="number" id="heartRate" min="20" max="250" placeholder="例如 75" value="">
+                    <div class="score-display" id="heartRate-score">0 分</div>
+                </div>
+
+                <!-- 收缩压 -->
+                <div class="form-group">
+                    <label for="sbp">
+                        收缩压（mmHg）
+                        <span class="hint">入院时血压</span>
+                    </label>
+                    <input type="number" id="sbp" min="40" max="260" placeholder="例如 130" value="">
+                    <div class="score-display" id="sbp-score">0 分</div>
+                </div>
+
+                <!-- 肌酐 -->
+                <div class="form-group">
+                    <label for="creatinine">
+                        血清肌酐（mg/dL）
+                        <span class="hint">入院时检测值</span>
+                    </label>
+                    <input type="number" id="creatinine" min="0" max="15" step="0.01" placeholder="例如 1.0" value="">
+                    <div class="score-display" id="creatinine-score">0 分</div>
+                </div>
+
+                <!-- Killip 分级 -->
+                <div class="form-group">
+                    <label>Killip 分级</label>
+                    <div class="radio-group" id="killip-group">
+                        <label class="radio-option">
+                            <input type="radio" name="killip" value="1">
+                            <span class="radio-label">
+                                <strong>I 级</strong>
+                                <small>无心力衰竭</small>
+                            </span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="killip" value="2">
+                            <span class="radio-label">
+                                <strong>II 级</strong>
+                                <small>肺部啰音 &lt; 50%</small>
+                            </span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="killip" value="3">
+                            <span class="radio-label">
+                                <strong>III 级</strong>
+                                <small>急性肺水肿</small>
+                            </span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="killip" value="4">
+                            <span class="radio-label">
+                                <strong>IV 级</strong>
+                                <small>心源性休克</small>
+                            </span>
+                        </label>
+                    </div>
+                    <div class="score-display" id="killip-score">0 分</div>
+                </div>
+
+                <!-- 心肌酶升高 -->
+                <div class="form-group">
+                    <label>心肌酶标志物升高</label>
+                    <div class="radio-group" id="cardiacMarkers-group">
+                        <label class="radio-option">
+                            <input type="radio" name="cardiacMarkers" value="0">
+                            <span class="radio-label">
+                                <strong>否</strong>
+                                <small>未升高</small>
+                            </span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="cardiacMarkers" value="1">
+                            <span class="radio-label">
+                                <strong>是</strong>
+                                <small>cTnI/T 或 CK-MB 升高</small>
+                            </span>
+                        </label>
+                    </div>
+                    <div class="score-display" id="cardiacMarkers-score">0 分</div>
+                </div>
+
+                <!-- ST 段偏移 -->
+                <div class="form-group">
+                    <label>ST 段偏移</label>
+                    <div class="radio-group" id="stDeviation-group">
+                        <label class="radio-option">
+                            <input type="radio" name="stDeviation" value="0">
+                            <span class="radio-label">
+                                <strong>否</strong>
+                                <small>无偏移</small>
+                            </span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="stDeviation" value="1">
+                            <span class="radio-label">
+                                <strong>是</strong>
+                                <small>ST 段压低或抬高</small>
+                            </span>
+                        </label>
+                    </div>
+                    <div class="score-display" id="stDeviation-score">0 分</div>
+                </div>
+
+                <!-- 入院时心脏骤停 -->
+                <div class="form-group">
+                    <label>入院时心脏骤停</label>
+                    <div class="radio-group" id="cardiacArrest-group">
+                        <label class="radio-option">
+                            <input type="radio" name="cardiacArrest" value="0">
+                            <span class="radio-label">
+                                <strong>否</strong>
+                                <small>未发生</small>
+                            </span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="cardiacArrest" value="1">
+                            <span class="radio-label">
+                                <strong>是</strong>
+                                <small>发生过骤停</small>
+                            </span>
+                        </label>
+                    </div>
+                    <div class="score-display" id="cardiacArrest-score">0 分</div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" id="resetBtn" class="btn btn-secondary">重置</button>
+                </div>
+            </section>
+
+            <!-- 右侧：结果展示 -->
+            <aside class="result-section">
+                <div class="result-card" id="resultCard">
+                    <h2>评估结果</h2>
+
+                    <div class="total-score">
+                        <div class="total-label">总分</div>
+                        <div class="total-value" id="totalScore">--</div>
+                        <div class="total-range">满分 372 分</div>
+                    </div>
+
+                    <div class="risk-level" id="riskLevel">
+                        <div class="risk-label">风险分层</div>
+                        <div class="risk-value" id="riskValue">请填写参数</div>
+                    </div>
+
+                    <div class="mortality-rates">
+                        <div class="mortality-item">
+                            <div class="mortality-label">院内死亡率</div>
+                            <div class="mortality-value" id="inHospitalMortality">--</div>
+                        </div>
+                        <div class="mortality-item">
+                            <div class="mortality-label">6个月死亡率</div>
+                            <div class="mortality-value" id="sixMonthMortality">--</div>
+                        </div>
+                    </div>
+
+                    <div class="recommendation" id="recommendation">
+                        <h3>临床建议</h3>
+                        <p id="recommendationText">完成所有参数录入后将自动计算</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>关于 GRACE 评分</h3>
+                    <p>GRACE 评分是目前国际公认的急性冠脉综合征（ACS）风险评估工具，预测<strong>院内死亡率</strong>和<strong>出院后6个月死亡率</strong>。</p>
+                    <ul>
+                        <li><strong>低危</strong>（≤ 108）：&lt; 1% 院内死亡</li>
+                        <li><strong>中危</strong>（109-140）：1-3% 院内死亡</li>
+                        <li><strong>高危</strong>（&gt; 140）：&gt; 3% 院内死亡</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="footer">
+            <p>
+                <strong>参考文献：</strong>Fox KAA, Dabbous OH, Goldberg RJ, et al. Prediction of risk of death and myocardial infarction in the six months after presentation with acute coronary syndrome: prospective multinational observational study (GRACE). BMJ. 2006;333(7578):1091.
+            </p>
+            <p class="disclaimer">
+                ⚠️ 本工具仅供临床辅助参考，不作为诊断与治疗的唯一依据。具体诊疗方案请遵医嘱。
+            </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
